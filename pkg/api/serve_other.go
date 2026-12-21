@@ -814,8 +814,10 @@ func (ctx *internalContext) Serve(serveOptions ServeOptions) (ServeResult, error
 	var boundHost string
 	if host, text, err := net.SplitHostPort(addr); err == nil {
 		if port, err := strconv.ParseInt(text, 10, 32); err == nil {
-			result.Port = uint16(port)
-			boundHost = host
+			if port >= 0 && port <= 0xFFFF {
+				result.Port = uint16(port)
+				boundHost = host
+			}
 		}
 	}
 
